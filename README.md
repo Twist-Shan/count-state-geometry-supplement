@@ -1,34 +1,34 @@
-# Interactive geometry supplement
+# Count-state geometry
 
-Download `index.html` and open it in a browser.
+Download [index.html](index.html) and open it locally in a browser with JavaScript enabled. The viewer works offline. It needs no installation or external data.
 
-```text
-COUNT-STATE GEOMETRY — ANONYMOUS INTERACTIVE SUPPLEMENT
+The six panels show Qwen3-8B at 10k context tokens across layers L1–L36. Each prompt contains ten records. Color encodes the running index *k*. The first row reproduces the two conditions in Fig. 1C. Use **Compare** to put any one Thinking condition beside Non-thinking.
 
-Open index.html in a modern browser. No installation, server, login, or network is required.
-Qwen3-8B, all paper-numbered layers L1–L36, non-thinking and CoT-reasoning.
-The paper preset selects L13/L31 and displays the 100 secondary-confirmation states per mode.
-Each prompt has gold N=10. Colors denote occurrence / running index k=1,...,10.
-Non-thinking: evidence span-end state. CoT: item-end state in a strict indexed numeric trace.
-The restricted cohort contains 30 paired complete trajectories: 20 discovery and 10 confirmation.
-These are secondary splits: all 11 source-discovery seeds are retained; of the 19 source-confirmation seeds,
-10 are hash-selected as secondary confirmation and the remaining 9 are added to discovery.
-This is a selected complete-trace cohort, not the full population of model outputs.
-Trace-format selection and the secondary split followed exploration; this is not a fresh confirmation cohort.
-Viewer labels are one-based. Exported JSON layer keys remain zero-based; CSV includes both conventions.
-Display layers independently maximize discovery grouped-OOF NCC balanced accuracy; ties use
-discovery logistic balanced accuracy, then the earlier layer. Confirmation was not used for layer selection.
-The source report's default non-thinking layer (L15) uses a different selection score; the paper preset is L13.
-PCA is fitted separately on discovery states for every layer and mode. The displayed three components
-are for visualization; saved confirmation NCC is a 16-component readout (chance 10%), not a 3D re-fit.
-Centroids and their connecting polyline describe the displayed subset. They are not fitted classifier centers
-and the line does not represent a single observed trajectory. Filtering never recomputes the saved NCC.
-PCA signs and bases can differ across layers/modes. Shared camera does not imply a shared coordinate basis.
-Clouds are centered and uniformly fitted separately to each viewport; sizes across panels/layers are not
-comparable magnitudes. The paper view additionally applies the paper's 0.75 left-panel display factor.
-Axis triads are orientation cues. Hover and CSV preserve original PCA coordinate values.
-Arrow keys rotate focused plots, +/- zoom, 0 resets the camera. Mouse drag rotates; wheel zooms.
-Sample IDs are anonymous, paired, and consistent across all layers and modes.
-layer_metrics.csv contains all 72 saved layer/mode metric records. Coordinates can be exported in the viewer.
+| Condition | Display layer | Held-out NCC | States across both splits |
+| --- | ---: | ---: | ---: |
+| Non-thinking | L13 | 46% | 300 |
+| Thinking · quoted lines | L15 | 97% | 300 |
+| Thinking · all formats | L25 | 72% | 299 |
+| Thinking · unnumbered | L19 | 75% | 300 |
+| Thinking · numbered list | L31 | 98% | 300 |
+| Thinking · comma chain | L12 | 90% | 300 |
 
-```
+## Reading the panels
+
+**All formats** pools 30 natural trajectories without a format filter. One trajectory contains nine observed records and contributes nine points. **Unnumbered** pools first passes without item numbers. Scores can still contain digits and later recaps can use numbers.
+
+Three panels show specific formats.
+
+- **Quoted lines** have one quoted record per line in prompt order, with an optional leading dash. The selected state is at the line ending. The last item has a different newline boundary.
+- **Numbered list** uses `k. CITY - SCORE`. The state is taken at the last score digit. This group was selected for complete, correct numbered traces. It is the original paired comparison with Non-thinking, which uses prompt evidence span ends.
+- **Comma chain** includes clauses such as `CITY with SCORE, …`. The ten evaluation traces have two introductory records and a continuous chain for records 3–10. The original 20 discovery traces allow more variation. The boundary rule was refined after inspecting an earlier visualization, so this comparison is exploratory.
+
+The conditions can overlap. Only Non-thinking and the numbered list form a paired comparison. Each condition uses 20 discovery and 10 evaluation trajectories. The display layers maximize discovery out-of-fold nearest-centroid classification (NCC) balanced accuracy, grouping folds by trajectory. The viewer documents selection details and the earlier split for the paired conditions.
+
+## Using the viewer
+
+- Drag to rotate, scroll or use +/− to zoom, or focus a plot and press the arrow keys. Hover to inspect coordinates.
+- Change a layer with the slider, dropdown, or NCC curve. **Same layer** initially uses the Non-thinking layer. **Restore defaults** returns all six panels to their independently selected layers and cameras.
+- PCA is fitted separately for each condition and layer. The display uses three components. NCC uses 16 components with a 10% chance level. Changing the displayed split changes the points and their means. The saved scores stay fixed.
+- PNG and coordinate CSV exports include visible panels only. JSON includes every condition and layer. The paired panels use shared anonymous sample IDs. Natural panels use the original generation seed as their ID.
+- [layer_metrics.csv](layer_metrics.csv) has 216 condition–layer records. The `condition` column matches the JSON keys. The original `mode` value `native_thinking` is retained for the numbered list. Blank cells indicate unavailable metrics. The viewer uses one-based layer numbers and JSON uses zero-based keys.
